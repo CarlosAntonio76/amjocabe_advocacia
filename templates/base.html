@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema Jurídico</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2>⚖️ Jurídico</h2>
+
+        <nav>
+            <a href="/dashboard/">📊 Dashboard</a>
+            <a href="/clientes/">👤 Clientes</a>
+            <a href="/processos/">⚖️ Processos</a>
+            <a href="/consulta/">💬 Consultas</a>
+            <a href="{% url 'home'%}">💬 Voltar</a>
+        </nav>
+    </aside>
+
+    <!-- CONTEÚDO -->
+    <div class="main">
+
+        <header class="topbar">
+            <h3>Sistema de Advocacia</h3>
+        </header>
+
+        <main class="content">
+            {% block content %}{% endblock %}
+        </main>
+
+    </div>
+
+</div>
+
+</body>
+</html>

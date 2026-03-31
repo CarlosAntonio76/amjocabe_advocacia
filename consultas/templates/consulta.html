@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Consulta Jurídica</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <input type="text" name="nome" placeholder="Seu nome" required>
+    <textarea name="descricao" placeholder="Descreva seu caso" required></textarea>
+    <button type="submit">Analisar</button>
+</form>
+
+
+{% if sucesso %}
+<div class="resultado">
+    <h3>Consulta registrada com sucesso!</h3>
+    <p>Cliente e processo criados automaticamente.</p>
+</div>
+{% endif %}
+
+
+<!--
+{% if resultado %}
+<div class="resultado">
+    <h3>Área sugerida:</h3>
+    <p>{{ resultado }}</p>
+</div>
+{% endif %}
+-->
+
+
+
+
+
+{% endblock %}

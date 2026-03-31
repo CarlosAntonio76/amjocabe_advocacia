@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Advocacia Premium</h1>
+        <p>Defendendo seus direitos com excelência e tecnologia</p>
+        <a href="/consulta/" class="btn">Solicitar Consulta</a>
+    </div>
+</section>
+
+<section class="areas">
+    <h2>Áreas de Atuação</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Direito Trabalhista</h3>
+            <p>Defesa dos direitos do trabalhador e empregador.</p>
+        </div>
+
+        <div class="card">
+            <h3>Direito de Família</h3>
+            <p>Divórcio, pensão, guarda e planejamento familiar.</p>
+        </div>
+
+        <div class="card">
+            <h3>Direito Penal</h3>
+            <p>Atuação em defesa e acompanhamento criminal.</p>
+        </div>
+
+        <div class="card">
+            <h3>Direito Empresarial</h3>
+            <p>Consultoria jurídica para empresas.</p>
+        </div>
+    </div>
+</section>
+
+<section class="cta">
+    <h2>Precisa de ajuda jurídica?</h2>
+    <p>Fale conosco agora mesmo</p>
+    <a href="/consulta/" class="btn">Fazer Consulta</a>
+</section>
+
+{% endblock %}

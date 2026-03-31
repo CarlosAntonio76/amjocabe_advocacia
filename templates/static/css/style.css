@@ -1,0 +1,57 @@
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #f1f5f9;
+}
+
+/* Layout geral */
+.layout {
+    display: flex;
+    
+}
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    background: #0f172a;
+    color: white;
+    padding: 20px;
+}
+
+.sidebar h2 {
+    margin-bottom: 30px;
+}
+
+.sidebar a {
+    display: block;
+    color: #cbd5f5;
+    text-decoration: none;
+    margin-bottom: 15px;
+}
+
+.sidebar a:hover {
+    color: white;
+}
+
+/* Conteúdo */
+.main {
+    flex: 1;
+}
+
+/* Topbar */
+.topbar {
+    background: white;
+    padding: 15px;
+    border-bottom: 1px solid #ddd;
+}
+
+/* Área principal */
+.content {
+    padding: 20px;
+}
+
+/* Grafico */
+.grafico canvas {
+    max-height: 250px;
+}

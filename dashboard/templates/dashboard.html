@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Dashboard</h2>
+
+<div class="cards">
+    <div class="card">
+        <h3>Clientes</h3>
+        <p>{{ total_clientes }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Processos</h3>
+        <p>{{ total_processos }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Recebido</h3>
+        <p>R$ {{ total_recebido }}</p>
+    </div>
+</div>
+
+<div class="graficos">
+
+    <div class="grafico">
+        <h3>Processos por Área</h3>
+        <canvas id="graficoArea"></canvas>
+    </div>
+
+    <div class="grafico">
+        <h3>Processos por Status</h3>
+        <canvas id="graficoStatus"></canvas>
+    </div>
+
+</div>
+
+
+<script>
+    const areaCtx = document.getElementById('graficoArea');
+
+    new Chart(areaCtx, {
+        type: 'bar',
+        data: {
+            labels: {{ labels_area|safe }},
+            datasets: [{
+                label: 'Processos',
+                data: {{ data_area|safe }},
+            }]
+        }
+    });
+
+    const statusCtx = document.getElementById('graficoStatus');
+
+    new Chart(statusCtx, {
+        type: 'pie',
+        data: {
+            labels: {{ labels_status|safe }},
+            datasets: [{
+                data: {{ data_status|safe }},
+            }]
+        }
+    });
+</script>
+
+{% endblock %}

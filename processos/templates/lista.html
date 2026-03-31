@@ -1,0 +1,9 @@
+<h2>Processos</h2>
+
+<ul>
+{% for p in processos %}
+    <li>
+        {{ p.numero }} - {{ p.cliente.nome }} - {{ p.area }}
+    </li>
+{% endfor %}
+</ul>
