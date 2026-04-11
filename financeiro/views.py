@@ -1,3 +1,4 @@
 from django.shortcuts import render
-
-# Create your views here.
+from django.db.models.functions import TruncMonth
+from django.db.models import Count, Sum
+from .models import Honorario

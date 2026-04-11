@@ -4,22 +4,56 @@
 
 <h2>Dashboard</h2>
 
-<div class="cards">
-    <div class="card">
-        <h3>Clientes</h3>
-        <p>{{ total_clientes }}</p>
+<div class="kpi-container">
+
+    <!-- CLIENTES -->
+    <div class="kpi-card">
+        <div class="kpi-title">👤 Clientes</div>
+        <div class="kpi-value">{{ total_clientes }}</div>
     </div>
 
-    <div class="card">
-        <h3>Processos</h3>
-        <p>{{ total_processos }}</p>
+    <!-- PROCESSOS -->
+    <div class="kpi-card">
+        <div class="kpi-title">⚖️ Processos</div>
+        <div class="kpi-value">{{ total_processos }}</div>
     </div>
 
-    <div class="card">
-        <h3>Recebido</h3>
-        <p>R$ {{ total_recebido }}</p>
+    <!-- RECEITA -->
+    <div class="kpi-card destaque">
+
+    <div class="kpi-title">💰 Receita</div>
+    <div class="kpi-value">R$ {{ total_recebido }}</div>
+
+    <div class="kpi-growth 
+        {% if crescimento > 0 %}up
+        {% elif crescimento < 0 %}down
+        {% endif %}">
+
+        {% if crescimento > 0 %}
+            ▲ +{{ crescimento }}%
+        {% elif crescimento < 0 %}
+            ▼ {{ crescimento }}%
+        {% else %}
+            0%
+        {% endif %}
     </div>
+
 </div>
+
+</div>
+
+<form method="GET" class="filtro">
+
+    <label>Data início:</label>
+    <input type="date" name="data_inicio" value="{{ request.GET.data_inicio }}">
+
+    <label>Data fim:</label>
+    <input type="date" name="data_fim" value="{{ request.GET.data_fim }}">
+
+    <button type="submit">Filtrar</button>
+
+</form>
+
 
 <div class="graficos">
 
@@ -32,6 +66,23 @@
         <h3>Processos por Status</h3>
         <canvas id="graficoStatus"></canvas>
     </div>
+
+    <!-- novo -->
+    <div class="grafico">
+        <h3>Faturamento Mensal</h3>
+        <canvas id="graficoFinanceiro"></canvas>
+    </div>
+
+    <div class="grafico">
+        <h3>Comparativo Financeiro</h3>
+        <canvas id="graficoComparativo"></canvas>
+    </div>
+
+    <div class="grafico">
+        <h3>Top Clientes</h3>
+        <canvas id="graficoClientes"></canvas>
+    </div>
+
 
 </div>
 
@@ -61,6 +112,75 @@
             }]
         }
     });
+
+
+    /* novo */
+    const financeiroCtx = document.getElementById('graficoFinanceiro');
+
+    new Chart(financeiroCtx, {
+        type: 'line',
+        data: {
+            labels: {{ labels_financeiro|safe }},
+            datasets: [{
+                label: 'Faturamento (R$)',
+                data: {{ data_financeiro|safe }},
+                tension: 0.3
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+
+
+    const ctxComparativo = document.getElementById('graficoComparativo');
+
+    new Chart(ctxComparativo, {
+        type: 'line',
+        data: {
+            labels: {{ labels_comparativo|safe }},
+            datasets: [
+                {
+                    label: 'Atual',
+                    data: {{ data_atual|safe }},
+                    tension: 0.3
+                },
+                {
+                    label: 'Anterior',
+                    data: {{ data_anterior|safe }},
+                    borderDash: [5, 5],
+                    tension: 0.3
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+
+
+    const ctxClientes = document.getElementById('graficoClientes');
+
+    new Chart(ctxClientes, {
+        type: 'bar',
+        data: {
+            labels: {{ labels_clientes|safe }},
+            datasets: [{
+                label: 'Faturamento por Cliente',
+                data: {{ data_clientes|safe }},
+            }]
+        },
+        options: {
+            indexAxis: 'y', // 🔥 gráfico horizontal (melhor!)
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+
 </script>
+
+
 
 {% endblock %}
